@@ -7,7 +7,7 @@ jobs:
     runs-on: macos-26-intel
     defaults:
       run:
-        working-directory: skaner-iphone
+        working-directory: skaner-caly-projekt/skaner-iphone
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Skaner-ipa
-          path: skaner-iphone/Skaner.ipa
+          path: skaner-caly-projekt/skaner-iphone/Skaner.ipa
   pc:
     runs-on: windows-latest
     steps:
@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pynput pyinstaller
-      - run: pyinstaller --onefile --name odbiornik skaner-iphone/pc/odbiornik.py
+      - run: pyinstaller --onefile --name odbiornik skaner-caly-projekt/skaner-iphone/pc/odbiornik.py
       - uses: actions/upload-artifact@v4
         with:
           name: odbiornik-windows
